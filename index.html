@@ -1,1 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoothBersama — 8 Investor, 1 Booth Mikro</title>
+<style>
+  :root{
+    --hijau:#0f7b5f;
+    --hijau-muda:#e6f4ef;
+    --kuning:#f5b301;
+    --gelap:#12211c;
+    --abu:#6b7c76;
+    --putih:#ffffff;
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    color:var(--gelap);
+    background:var(--putih);
+    line-height:1.6;
+  }
+  a{text-decoration:none;color:inherit;}
+  .container{max-width:1080px;margin:0 auto;padding:0 24px;}
 
+  /* NAVBAR */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid #e8efec;
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;letter-spacing:-.5px;}
+  .logo-icon{
+    width:38px;height:38px;border-radius:12px;background:var(--hijau);
+    display:grid;place-items:center;color:#fff;font-size:1.1rem;
+  }
+  .nav-links{display:flex;gap:28px;font-size:.95rem;font-weight:500;color:var(--abu);}
+  .nav-links a:hover{color:var(--hijau);}
+  .btn{
+    display:inline-block;padding:11px 22px;border-radius:999px;
+    font-weight:600;font-size:.95rem;transition:.2s;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--hijau);color:#fff;}
+  .btn-primary:hover{background:#0b5f49;transform:translateY(-1px);}
+  .btn-outline{background:transparent;color:var(--hijau);border:1.5px solid var(--hijau);}
+  .btn-outline:hover{background:var(--hijau-muda);}
+  .nav-cta{display:flex;gap:12px;align-items:center;}
+
+  /* HERO */
+  .hero{
+    padding:64px 0 52px;
+    background:
+      radial-gradient(800px 360px at 85% -10%, #d8f0e8 0%, transparent 60%),
+      radial-gradient(500px 260px at 0% 100%, #fdf3d6 0%, transparent 55%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--hijau-muda);color:var(--hijau);
+    padding:7px 16px;border-radius:999px;
+    font-size:.82rem;font-weight:600;margin-bottom:20px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--kuning);}
+  h1{font-size:2.7rem;line-height:1.14;letter-spacing:-1.3px;font-weight:800;margin-bottom:18px;}
+  h1 span{color:var(--hijau);}
+  .hero p{font-size:1.05rem;color:var(--abu);max-width:460px;margin-bottom:28px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:32px;}
+  .stats{display:flex;gap:36px;flex-wrap:wrap;}
+  .stat strong{display:block;font-size:1.5rem;font-weight:800;color:var(--hijau);}
+  .stat span{font-size:.82rem;color:var(--abu);}
+
+  /* HERO VISUAL */
+  .hero-visual{position:relative;}
+  .scheme-card{
+    background:#fff;border-radius:24px;padding:24px;
+    box-shadow:0 24px 60px -18px rgba(15,123,95,.28);
+    border:1px solid #eef5f2;
+  }
+  .scheme-card h3{font-size:.95rem;color:var(--abu);font-weight:600;margin-bottom:16px;}
+  .scheme-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:11px 0;border-bottom:1px dashed #e8efec;font-size:.9rem;
+  }
+  .scheme-row:last-child{border-bottom:none;}
+  .scheme-row b{color:var(--hijau);}
+  .float-chip{
+    position:absolute;background:#fff;border-radius:14px;
+    padding:10px 14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.18);
+    font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:8px;
+    border:1px solid #eef5f2;
+  }
+  .chip-1{top:-18px;right:-8px;color:var(--hijau);}
+  .chip-2{bottom:-20px;left:-14px;color:#b8860b;}
+
+  /* SECTION */
+  section{padding:68px 0;}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 44px;}
+  .section-head h2{font-size:1.95rem;letter-spacing:-1px;font-weight:800;margin-bottom:10px;}
+  .section-head p{color:var(--abu);font-size:.98rem;}
+
+  /* BOOTH SHOWCASE */
+  .booth-showcase{
+    display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;
+    background:#fff;border:1px solid #e8efec;border-radius:24px;padding:28px;
+    box-shadow:0 18px 50px -22px rgba(15,123,95,.25);
+  }
+  .booth-photo{
+    height:260px;border-radius:18px;
+    background:linear-gradient(135deg,#0f7b5f,#37a382 55%,#f5b301);
+    display:grid;place-items:center;color:#fff;font-size:4rem;
+    position:relative;overflow:hidden;
+  }
+  .booth-photo::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 14px,transparent 14px 28px);
+  }
+  .booth-info h3{font-size:1.4rem;margin-bottom:6px;}
+  .booth-info .loc{font-size:.9rem;color:var(--abu);margin-bottom:16px;}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+  .tag{
+    font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:999px;
+    background:var(--hijau-muda);color:var(--hijau);
+  }
+  .booth-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+  .meta-item{background:#f8fbfa;border-radius:12px;padding:12px 14px;}
+  .meta-item small{display:block;font-size:.75rem;color:var(--abu);margin-bottom:2px;}
+  .meta-item b{font-size:1rem;color:var(--hijau);}
+  .progress{height:9px;background:#eef2f0;border-radius:99px;overflow:hidden;margin-bottom:8px;}
+  .progress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--hijau),#37a382);border-radius:99px;}
+  .progress-meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--abu);}
+
+  /* INVESTOR TABLE */
+  .table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid #e8efec;}
+  table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:640px;}
+  th,td{padding:14px 16px;text-align:left;}
+  thead{background:var(--hijau-muda);}
+  thead th{color:var(--hijau);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;}
+  tbody tr{border-top:1px solid #eef5f2;}
+  tbody tr:hover{background:#fafdfc;}
+  td b{color:var(--hijau);}
+  .total-row{background:#f8fbfa;font-weight:700;}
+  .note{
+    margin-top:18px;font-size:.82rem;color:var(--abu);
+    background:#fdf8e8;border-left:3px solid var(--kuning);
+    padding:12px 16px;border-radius:0 10px 10px 0;
+  }
+
+  /* SPLIT BOX */
+  .split-box{
+    background:#fff;border:1px solid #e8efec;border-radius:var(--radius);
+    padding:28px;margin-top:28px;
+  }
+  .split-box h3{font-size:1.05rem;margin-bottom:6px;}
+  .split-box > p{font-size:.88rem;color:var(--abu);margin-bottom:20px;}
+  .split-bar{
+    display:flex;height:44px;border-radius:12px;overflow:hidden;
+    font-size:.8rem;font-weight:700;color:#fff;margin-bottom:14px;
+  }
+  .split-bar div{display:grid;place-items:center;}
+  .seg-a{background:var(--hijau);}
+  .seg-b{background:var(--kuning);color:#4a3a00;}
+  .seg-c{background:#2b6cb0;}
+  .legend{display:flex;gap:20px;flex-wrap:wrap;font-size:.82rem;color:var(--abu);}
+  .legend span{display:flex;align-items:center;gap:7px;}
+  .legend i{width:12px;height:12px;border-radius:4px;display:inline-block;}
+
+  /* CARDS */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{
+    background:#fff;border:1px solid #e8efec;border-radius:var(--radius);
+    padding:26px;transition:.25s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(15,123,95,.25);border-color:#cfe9e0;}
+  .card-icon{
+    width:48px;height:48px;border-radius:14px;background:var(--hijau-muda);
+    display:grid;place-items:center;font-size:1.35rem;margin-bottom:16px;
+  }
+  .card h3{font-size:1.05rem;margin-bottom:8px;}
+  .card p{font-size:.9rem;color:var(--abu);}
+
+  /* CTA */
+  .cta-banner{
+    background:linear-gradient(135deg,var(--hijau),#0b5f49);
+    border-radius:24px;padding:48px 42px;color:#fff;
+    display:flex;align-items:center;justify-content:space-between;gap:28px;
+    flex-wrap:wrap;
+  }
+  .cta-banner h2{font-size:1.7rem;letter-spacing:-.8px;margin-bottom:8px;}
+  .cta-banner p{opacity:.85;max-width:420px;font-size:.95rem;}
+  .cta-banner .btn{background:#fff;color:var(--hijau);}
+  .cta-banner .btn:hover{background:#f0f8f5;}
+
+  /* FOOTER */
+  footer{background:var(--gelap);color:#c9d6d1;padding:44px 0 24px;margin-top:20px;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:30px;}
+  footer h4{color:#fff;font-size:.92rem;margin-bottom:12px;}
+  footer a{display:block;font-size:.86rem;margin-bottom:8px;opacity:.8;}
+  footer a:hover{opacity:1;color:#fff;}
+  .footer-brand p{font-size:.86rem;opacity:.75;max-width:260px;margin-top:10px;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;font-size:.8rem;opacity:.6;text-align:center;}
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:52px;}
+    .booth-showcase{grid-template-columns:1fr;}
+    h1{font-size:2.1rem;}
+    .cards{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+  }
+  @media(max-width:600px){
+    .cards{grid-template-columns:1fr;}
+    h1{font-size:1.8rem;}
+    .hero{padding:44px 0 36px;}
+    .cta-banner{padding:32px 22px;}
+    .stats{gap:22px;}
+    .footer-grid{grid-template-columns:1fr;}
+    .booth-meta{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <span class="logo-icon">🏪</span> BoothBersama
+    </a>
+    <nav class="nav-links">
+      <a href="#booth">Booth Mikro</a>
+      <a href="#investor">8 Investor</a>
+      <a href="#skema">Skema Bagi Hasil</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-outline">Masuk</a>
+      <a href="#" class="btn btn-primary">Gabung</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge"><span class="dot"></span> Skala Mikro · 8 Investor · 1 Booth</div>
+      <h1>8 orang patungan <span>satu booth mikro</span>, modal kecil, hasil jelas.</h1>
+      <p>Klaster mikro: delapan investor dengan setoran mulai Rp500 ribu membiayai satu booth UMKM. Porsi dan bagi hasil dihitung proporsional sejak awal.</p>
+      <div class="hero-actions">
+        <a href="#skema" class="btn btn-primary">Lihat Skema Bagi Hasil</a>
+        <a href="#booth" class="btn btn-outline">Detail Booth</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>8</strong><span>Investor mikro</span></div>
+        <div class="stat"><strong>1</strong><span>Booth dibiayai</span></div>
+        <div class="stat"><strong>Rp12jt</strong><span>Total modal</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-chip chip-1">🤝 8 investor, porsi jelas</div>
+      <div class="scheme-card">
+        <h3>Ringkasan Klaster Mikro</h3>
+        <div class="scheme-row"><span>Total modal terkumpul</span><b>Rp12.000.000</b></div>
+        <div class="scheme-row"><span>Modal booth</span><b>Rp10.800.000</b></div>
+        <div class="scheme-row"><span>Cadangan & operasional</span><b>Rp1.200.000</b></div>
+        <div class="scheme-row"><span>Proyeksi laba bersih / bulan</span><b>Rp1.800.000</b></div>
+        <div class="scheme-row"><span>Bagi hasil investor (70%)</span><b>Rp1.260.000</b></div>
+      </div>
+      <div class="float-chip chip-2">📊 Mulai Rp500rb</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOTH -->
+<section id="booth" style="background:#f8fbfa;">
+  <div class="container">
+    <div class="section-head">
+      <h2>Booth yang Dibiayai</h2>
+      <p>Satu booth mikro yang dikelola pemiliknya, dibiayai patungan 8 investor.</p>
+    </div>
+
+    <div class="booth-showcase">
+      <div class="booth-photo">☕</div>
+      <div class="booth-info">
+        <h3>Kopi Senja — Booth Mikro</h3>
+        <div class="loc">📍 Pinggir Jalan Malioboro, Yogyakarta</div>
+        <div class="tags">
+          <span class="tag">Kopi</span>
+          <span class="tag">Minuman</span>
+          <span class="tag">Skala Mikro</span>
+        </div>
+        <div class="booth-meta">
+          <div class="meta-item">
+            <small>Modal Dibutuhkan</small>
+            <b>Rp10.800.000</b>
+          </div>
+          <div class="meta-item">
+            <small>Proyeksi Laba / Bulan</small>
+            <b>Rp1.800.000</b>
+          </div>
+          <div class="meta-item">
+            <small>Pengelola</small>
+            <b>Rina Wulandari</b>
+          </div>
+          <div class="meta-item">
+            <small>Status</small>
+            <b>Terkumpul 100%</b>
+          </div>
+        </div>
+        <div class="progress"><i></i></div>
+        <div class="progress-meta">
+          <span>Terkumpul <b style="color:var(--hijau)">Rp12.000.000</b></span>
+          <span>Target Rp12.000.000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 INVESTOR -->
+<section id="investor">
+  <div class="container">
+    <div class="section-head">
+      <h2>8 Investor Klaster Mikro</h2>
+      <p>Setoran kecil, porsi proporsional. Yang setor lebih besar dapat porsi lebih besar.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Investor</th>
+            <th>Modal Setoran</th>
+            <th>Porsi Modal</th>
+            <th>Bagi Hasil / Bulan*</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Andi</b></td><td>Rp3.000.000</td><td>25,0%</td><td>Rp315.000</td></tr>
+          <tr><td><b>Bela</b></td><td>Rp2.000.000</td><td>16,7%</td><td>Rp210.000</td></tr>
+          <tr><td><b>Candra</b></td><td>Rp1.500.000</td><td>12,5%</td><td>Rp157.500</td></tr>
+          <tr><td><b>Dina</b></td><td>Rp1.500.000</td><td>12,5%</td><td>Rp157.500</td></tr>
+          <tr><td><b>Eko</b></td><td>Rp1.000.000</td><td>8,3%</td><td>Rp105.000</td></tr>
+          <tr><td><b>Fajar</b></td><td>Rp1.000.000</td><td>8,3%</td><td>Rp105.000</td></tr>
+          <tr><td><b>Gita</b></td><td>Rp1.000.000</td><td>8,3%</td><td>Rp105.000</td></tr>
+          <tr><td><b>Hana</b></td><td>Rp1.000.000</td><td>8,3%</td><td>Rp105.000</td></tr>
+          <tr class="total-row"><td>Total</td><td>Rp12.000.000</td><td>100%</td><td>Rp1.260.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      *Bagi hasil dihitung dari proyeksi laba bersih Rp1.800.000/bulan. Porsi investor 70% = Rp1.260.000, sisanya 30% untuk pengelola booth, cadangan, dan operasional. Angka aktual mengikuti laporan penjualan tiap bulan.
+    </div>
+  </div>
+</section>
+
+<!-- SKEMA BAGI HASIL -->
+<section id="skema" style="background:#f8fbfa;">
+  <div class="container">
+    <div class="section-head">
+      <h2>Skema Pembagian yang Masuk Akal</h2>
+      <p>Dari total laba bersih klaster mikro, dibagi ke investor, pengelola, dan cadangan operasional.</p>
+    </div>
+
+    <div class="split-box">
+      <h3>Pembagian Laba Bersih per Bulan (Proyeksi Rp1.800.000)</h3>
+      <p>Proporsi 70 : 20 : 10 — investor dapat mayoritas, pengelola tetap termotivasi, klaster punya cadangan.</p>
+      <div class="split-bar">
+        <div class="seg-a" style="width:70%">Investor 70%</div>
+        <div class="seg-b" style="width:20%">Pengelola 20%</div>
+        <div class="seg-c" style="width:10%">Cadangan 10%</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--hijau)"></i> Investor — Rp1.260.000 (dibagi proporsional 8 orang)</span>
+        <span><i style="background:var(--kuning)"></i> Pengelola booth — Rp360.000</span>
+        <span><i style="background:#2b6cb0"></i> Cadangan & operasional — Rp180.000</span>
+      </div>
+    </div>
+
+    <div class="cards" style="margin-top:28px;">
+      <div class="card">
+        <div class="card-icon">📐</div>
+        <h3>Porsi Modal = Porsi Hasil</h3>
+        <p>Investor yang setor 25% modal mendapat 25% dari pool investor. Adil dan transparan.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧑‍🍳</div>
+        <h3>Pengelola Dapat 20%</h3>
+        <p>Rina sebagai pengelola booth mendapat bagian dari laba agar tetap semangat menjaga kualitas dan penjualan.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Cadangan 10%</h3>
+        <p>Disisihkan untuk perawatan booth, renovasi kecil, dan dana darurat klaster. Transparan dan dilaporkan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara-kerja">
+  <div class="container">
+    <div class="section-head">
+      <h2>Cara Kerja Klaster Mikro</h2>
+      <p>Alur sederhana dari patungan sampai bagi hasil.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">1️⃣</div>
+        <h3>8 Investor Setor Modal</h3>
+        <p>Total Rp12 juta terkumpul. Rp10,8 juta jadi modal booth, Rp1,2 juta jadi cadangan awal.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">2️⃣</div>
+        <h3>Booth Mikro Beroperasi</h3>
+        <p>Rina mengelola booth. Penjualan dicatat harian dan dilaporkan mingguan ke semua investor.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">3️⃣</div>
+        <h3>Bagi Hasil Tiap Bulan</h3>
+        <p>Laba bersih dibagi 70% investor (proporsional), 20% pengelola, 10% cadangan. Masuk ke dompet masing-masing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Mau jadi salah satu dari 8 investor?</h2>
+        <p>Klaster mikro ini masih terbuka. Porsi modal mulai Rp500 ribu, bagi hasil dihitung proporsional dan transparan.</p>
+      </div>
+      <a href="#" class="btn">Ajukan Minat →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;">
+          <span class="logo-icon">🏪</span> BoothBersama
+        </div>
+        <p>Klaster mikro investasi patungan booth UMKM. 8 investor, 1 booth, modal kecil, skema jelas.</p>
+      </div>
+      <div>
+        <h4>Klaster</h4>
+        <a href="#booth">Booth Mikro</a>
+        <a href="#investor">8 Investor</a>
+        <a href="#skema">Skema Bagi Hasil</a>
+      </div>
+      <div>
+        <h4>Bantuan</h4>
+        <a href="#">FAQ</a>
+        <a href="#">Hubungi Kami</a>
+        <a href="#">Kebijakan Privasi</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 BoothBersama. Investasi mengandung risiko. Baca ketentuan sebelum berinvestasi.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
